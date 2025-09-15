@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "simple-server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/simple-server.js"
+    }
+  ],
+  "regions": ["sfo1", "iad1", "cdg1", "hnd1"]
+}

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "DayFrame Floating Edition",
+  "description": "DayFrame - Auto-opens on startup with floating button",
+  "version": "0.4.0",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DayFrame"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["src/popup.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
